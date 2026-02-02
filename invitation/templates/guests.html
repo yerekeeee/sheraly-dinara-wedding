@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қонақтар тізімі</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        h2 {
+            margin-top: 40px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+        }
+        .count-badge {
+            background: #eee;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: #333;
+            margin-left: 10px;
+        }
+
+        /* КЕСТЕ СТИЛІ */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: #f9f9f9;
+            font-weight: 600;
+            color: #555;
+        }
+        tr:hover {
+            background-color: #fdfdfd;
+        }
+
+        /* ТҮСТЕР */
+        .green-text { color: #27ae60; }
+        .red-text { color: #c0392b; }
+        .gold-border { border-left: 5px solid #c5a059; }
+        .gray-border { border-left: 5px solid #7f8c8d; }
+
+        @media (max-width: 600px) {
+            th, td { padding: 8px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Қонақтар тізімі</h1>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="{% url 'index' %}" style="text-decoration: none; color: #c5a059;">← Сайтқа қайту</a>
+        </div>
+
+        <div class="gold-border" style="padding-left: 15px;">
+            <h2 class="green-text">
+                Келемін деушілер
+                <span class="count-badge">{{ count_ia }} адам</span>
+            </h2>
+
+            {% if kelietinder %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Аты-жөні</th>
+                            <th>Жұбайы</th>
+                            <th>Уақыты</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for guest in kelietinder %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td><b>{{ guest.name }}</b></td>
+                            <td>{{ guest.spouse|default:"-" }}</td>
+                            <td style="color: #999; font-size: 0.85rem;">
+                                {{ guest.created_at|date:"d.m.Y H:i" }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="color: #777;">Әзірге тізім бос.</p>
+            {% endif %}
+        </div>
+
+        <div class="gray-border" style="padding-left: 15px; margin-top: 50px;">
+            <h2 class="red-text">
+                Келе алмайтындар
+                <span class="count-badge">{{ count_joq }} адам</span>
+            </h2>
+
+            {% if kelmeitinder %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Аты-жөні</th>
+                            <th>Жұбайы</th>
+                            <th>Уақыты</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for guest in kelmeitinder %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td><b>{{ guest.name }}</b></td>
+                            <td>{{ guest.spouse|default:"-" }}</td>
+                            <td style="color: #999; font-size: 0.85rem;">
+                                {{ guest.created_at|date:"d.m.Y H:i" }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="color: #777;">Тізім бос.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,525 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шералы & Динара - Үйлену тойы</title>
+    <link rel="shortcut icon" href="{% static 'img/favicon.png' %}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- НЕГІЗГІ БАПТАУЛАР --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #4a4a4a;
+            --gold-light: #f3e5ab;
+            --gold-dark: #c5a059;
+            --gold-gradient: linear-gradient(45deg, #c5a059, #e6c888, #c5a059);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- PRELOADER (ЖҮКТЕУ ЭКРАНЫ) --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            z-index: 99999; /* Ең жоғарғы қабат */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease; /* Жаймен жоғалу */
+        }
+
+        .loader-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .loader-circle {
+            width: 100%;
+            height: 100%;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--gold-dark);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold-dark);
+            font-size: 24px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* --- БАСТЫ БЕТ (HERO) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url({% static 'img/alter.jpg' %});
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        .hero-date {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.7);
+            border-bottom: 1px solid rgba(255,255,255,0.7);
+            padding: 10px 30px;
+        }
+
+        /* --- ОРТАҚ СЕКЦИЯЛАР --- */
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--gold-dark);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* --- ТАЙМЕР (COUNTDOWN) --- */
+        .timer-container {
+            background: url('https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+            padding: 80px 20px;
+            position: relative;
+            color: white;
+        }
+        .timer-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(44, 62, 80, 0.8);
+        }
+        .timer-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            border: 2px solid var(--gold-dark);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 80px;
+            backdrop-filter: blur(5px);
+        }
+        .timer-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: 'Cormorant Garamond', serif;
+            color: #fff;
+        }
+        .timer-label {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--gold-dark);
+        }
+
+        /* --- БАҒДАРЛАМА (TIMELINE) --- */
+        .timeline {
+            position: relative;
+            margin-top: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--gold-light);
+            transform: translateX(-50%);
+        }
+        .event-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .event-time {
+            background: var(--gold-dark);
+            color: white;
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+        }
+        .event-title {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* --- ФОРМА --- */
+        .rsvp-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .rsvp-form::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--gold-gradient);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+            font-family: inherit;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus {
+            border-color: var(--gold-dark);
+            outline: none;
+            background: #fff;
+        }
+
+        .radio-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .radio-label {
+            cursor: pointer;
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        input[type="radio"]:checked + span {
+            color: var(--gold-dark);
+            font-weight: bold;
+        }
+
+        button.submit-btn {
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.4);
+            transition: transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+        button.submit-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* --- МУЗЫКА БАТЫРМАСЫ --- */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 100;
+            background: rgba(255,255,255,0.9);
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            border: 2px solid var(--gold-dark);
+        }
+        .music-icon {
+            font-size: 24px;
+            color: var(--gold-dark);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rotating {
+            animation: spin 4s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- 2GIS БАТЫРМАСЫ --- */
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #fff;
+            color: #2c3e50;
+            border: 2px solid var(--gold-dark);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .map-btn:hover {
+            background: var(--gold-dark);
+            color: white;
+        }
+
+        /* --- АДАПТИВ (ТЕЛЕФОН) --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3.5rem; }
+            .timer-box { min-width: 60px; padding: 10px; }
+            .timer-number { font-size: 1.8rem; }
+            .radio-options { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-container">
+            <div class="loader-circle"></div>
+        </div>
+        <p style="margin-top: 20px; color: #c5a059; font-weight: 500; letter-spacing: 2px;">Күте тұрыңыз...</p>
+    </div>
+    <div class="music-control" onclick="toggleMusic()">
+        <div class="music-icon" id="musicIcon"><i class="fas fa-music"></i></div>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="{% static 'mp3/song.mp3' %}" type="audio/mpeg">
+    </audio>
+
+    <header class="hero">
+        <div data-aos="fade-up" data-aos-duration="1500">
+            <p class="hero-subtitle" style="color: white; font-size: 0.9rem;">Үйлену тойына шақыру</p>
+            <h1 class="hero-title">Шералы <br> & <br> Динара</h1>
+            <div class="hero-date">15 АҚПАН 2026</div>
+        </div>
+    </header>
+
+    <section class="section" data-aos="fade-up">
+        <h2>Құрметті қонақтар!</h2>
+        <p>
+            Сіздерді ұлымыз Шералы мен келініміз Динараның <br>
+            заңды неке қию рәсімі мен үйлену тойына арналған <br>
+            салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+        </p>
+    </section>
+
+    <section class="timer-container">
+        <div class="timer-overlay"></div>
+        <div class="section timer-content" data-aos="zoom-in">
+            <h2 style="color: white; width: 100%;">Той салтанатына дейін:</h2>
+            <div class="timer-box">
+                <div class="timer-number" id="days">00</div>
+                <div class="timer-label">Күн</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-number" id="hours">00</div>
+                <div class="timer-label">Сағат</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-number" id="minutes">00</div>
+                <div class="timer-label">Минут</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-number" id="seconds">00</div>
+                <div class="timer-label">Секунд</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div data-aos="fade-right">
+            <h2>Той салтанаты</h2>
+            <p style="font-size: 1.3rem; font-weight: bold;">15 Ақпан 2026 жыл | Сағат 17:00</p>
+            <p><strong>Мекен-жайымыз:</strong> "Кендала" мейрамханасы</p>
+            <p>Астана қаласы</p>
+            <a href="https://2gis.kz/almaty/geo/70000001080582551" target="_blank" class="map-btn">
+                <i class="fas fa-map-marker-alt"></i> Картадан көрсету (2GIS)
+            </a>
+        </div>
+
+        <div class="timeline" data-aos="fade-up">
+            <div class="event-item">
+                <div class="event-time">17:00</div>
+                <div class="event-title">Қонақтардың жиналуы</div>
+            </div>
+            <div class="event-item">
+                <div class="event-time">19:00</div>
+                <div class="event-title">Беташар және тойдың ашылуы</div>
+            </div>
+            <div class="event-item">
+                <div class="event-time">20:00</div>
+                <div class="event-title">Той торты</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #fdfdfd;">
+        <div class="rsvp-form" data-aos="flip-up">
+            <h2>Келуіңізді растаңыз</h2>
+            <p style="margin-bottom: 30px;">Тойға қатысуыңызды растауыңызды сұраймыз!</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Аты-жөніңіз" required>
+                <input type="text" name="spouse" placeholder="Жұбайыңыздың аты-жөні">
+
+                <div class="radio-options">
+                    <label class="radio-label">
+                        <input type="radio" name="attendance" value="ia" required>
+                        <span>Иә, келемін</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="attendance" value="joq">
+                        <span>Жоқ, келе алмаймын</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">Жіберу</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="section" style="padding-bottom: 80px;" data-aos="fade-up">
+        <h3 style="color: #888; text-transform: uppercase; letter-spacing: 2px;">Той иелері</h3>
+
+        <h2 style="font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--gold-dark); margin-top: 10px; text-transform: none;">
+            Шавкат & Гулбаршын
+        </h2>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 1. Preloader Logic (ЖАҢА СКРИПТ)
+        window.addEventListener("load", function() {
+            const preloader = document.getElementById("preloader");
+            preloader.style.opacity = "0"; // Мөлдір ету
+
+            setTimeout(function() {
+                preloader.style.display = "none"; // Жою
+
+                // AOS анимациясын прелодер кеткен соң қосу дұрыс болады
+                AOS.init({
+                    once: true,
+                    offset: 100,
+                    duration: 1000,
+                });
+            }, 800); // 0.8 секундтан кейін
+        });
+
+        // 2. Кері санақ (Timer) - 15 Ақпан 2026
+        const weddingDate = new Date("Feb 15, 2026 17:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.querySelector(".timer-content").innerHTML = "<h2>Той басталды!</h2>";
+            }
+        }, 1000);
+
+        // 3. Музыка
+        const music = document.getElementById("bgMusic");
+        const musicIcon = document.getElementById("musicIcon");
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.innerHTML = '<i class="fas fa-music"></i>';
+                musicIcon.classList.remove("rotating");
+            } else {
+                music.play();
+                musicIcon.innerHTML = '<i class="fas fa-compact-disc"></i>';
+                musicIcon.classList.add("rotating");
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+</html>
